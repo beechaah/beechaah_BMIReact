@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="beechaah_BMIReact.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="BMI Input">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="BMI Calculator"
+                   FontSize="28"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold" />
+
+            <!-- Gender Selection -->
+            <Label Text="Select Gender" FontAttributes="Bold" />
+
+            <HorizontalStackLayout Spacing="20">
+                <Frame x:Name="MaleFrame" BorderColor="Transparent" Padding="5">
+                    <Image Source="male.png" WidthRequest="120" HeightRequest="120">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMaleTapped" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Frame>
+
+                <Frame x:Name="FemaleFrame" BorderColor="Transparent" Padding="5">
+                    <Image Source="female.png" WidthRequest="120" HeightRequest="120">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFemaleTapped" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Frame>
+            </HorizontalStackLayout>
+
+            <!-- Weight -->
+            <Label Text="Weight (lbs)" FontAttributes="Bold" />
+            <Slider x:Name="WeightSlider" Minimum="0" Maximum="300" Value="90"
+                    ValueChanged="OnWeightChanged" />
+            <Label x:Name="WeightLabel" Text="90 lbs" HorizontalOptions="End" />
+
+            <!-- Height -->
+            <Label Text="Height (inches)" FontAttributes="Bold" />
+            <Slider x:Name="HeightSlider" Minimum="0" Maximum="100" Value="50"
+                    ValueChanged="OnHeightChanged" />
+            <Label x:Name="HeightLabel" Text="50 in" HorizontalOptions="End" />
+
+            <Button Text="See BMI Result"
+                    BackgroundColor="#007ACC"
+                    TextColor="White"
+                    Clicked="GoToResults" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

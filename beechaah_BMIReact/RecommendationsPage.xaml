@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="beechaah_BMIReact.RecommendationsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Health Recommendations">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="Health Recommendations"
+                   FontSize="26"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold" />
+
+            <Label x:Name="RecommendationLabel"
+                   FontSize="18"
+                   LineBreakMode="WordWrap" />
+
+            <Button Text="Back to BMI Result"
+                    Clicked="BackToResults" />
+
+            <Button Text="Back to Input Page"
+                    Clicked="BackToInput" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
